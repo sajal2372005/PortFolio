@@ -1,0 +1,275 @@
+<!doctype html><html lang="en" class="deployed"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}</style></head><body><title>Sajal Goswami</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Developer portfolio with a dark, cyan signal theme. Shows projects with clickable pipeline diagrams, experience, skills and contact details, plus a quick summary view and a command menu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column; a signal line runs down the left edge and every section is a stop on it. Dark-first. */
+:root{color-scheme:dark;--bg:#080b12;--panel:#0f1521;--line:#1e2a3d;--fg:#e8eef7;--mute:#93a2b8;--accent:#22d3ee;--on-accent:#04222a;--glow:rgba(34,211,238,.35);
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f4f8fb;--panel:#fff;--line:#d3dfe8;--fg:#0b1524;--mute:#4d5d73;--accent:#0b7f95;--on-accent:#fff;--glow:rgba(11,127,149,.25)}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f8fb;--panel:#fff;--line:#d3dfe8;--fg:#0b1524;--mute:#4d5d73;--accent:#0b7f95;--on-accent:#fff;--glow:rgba(11,127,149,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.5vw,42px);font-weight:800;margin-bottom:24px}
+h3{font-size:23px;font-weight:800}
+p{margin:0;max-width:65ch}
+.mono{font:400 12.5px/1.5 var(--mono);color:var(--mute)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font:800 18px var(--display);color:var(--fg);text-decoration:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:600 14px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--accent)}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.hero{padding-block:72px 32px}
+.hero h1{font-size:clamp(42px,7vw,76px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{white-space:nowrap;font-style:normal;color:var(--accent)}
+.hero p{font-size:18px;color:var(--mute);margin:18px 0 26px}
+#wave{display:block;width:100%;height:96px;margin-top:40px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-bottom:24px}
+.proof div{padding:18px 12px;min-width:0}
+.proof b{display:block;font:800 24px var(--display)}
+.path{position:relative;padding-left:34px}
+.rail{position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.rail i{position:absolute;left:0;top:0;width:2px;height:0;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.rail i::after{content:"";position:absolute;bottom:-6px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+section{position:relative;padding-block:56px;scroll-margin-top:60px}
+section::before{content:"";position:absolute;left:-32px;top:66px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);z-index:1}
+section.on::before{border-color:var(--accent);box-shadow:0 0 14px var(--accent)}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-bottom:20px}
+.case>p{color:var(--mute);margin:8px 0 20px}
+.pipe{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pipe button{font:600 12.5px var(--mono);border-radius:8px;padding:9px 12px}
+.pipe button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.pipe span{color:var(--mute)}
+.detail{border-left:2px solid var(--accent);padding:4px 0 4px 14px;min-height:3.4em;margin-bottom:20px}
+.problems{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:18px}
+.problems h4{margin:0 0 4px;font-size:15px}
+.problems p{color:var(--mute);font-size:15px}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.small article{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.small p{font-size:14.5px;color:var(--mute);flex:1}
+.time{display:grid;gap:26px}
+.time article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px}
+.time p,.time li{color:var(--mute)}
+.time ul{margin:8px 0 0;padding-left:18px;max-width:65ch}
+dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 16px;margin:0}
+dt{font:600 13px var(--mono);color:var(--accent);padding-top:6px}
+dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:14px}
+form{display:grid;gap:10px;max-width:520px;margin-top:20px}
+input,textarea{font:400 15px var(--body);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
+.email{font:600 clamp(16px,3.4vw,24px) var(--mono);overflow-wrap:anywhere;user-select:all}
+footer{padding-block:28px;border-top:1px solid var(--line)}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:18px;width:min(520px,calc(100% - 32px));padding:24px;max-height:85vh}
+dialog::backdrop{background:rgba(3,6,12,.72)}
+#cmds{display:grid;gap:6px;margin-top:12px}
+#cmds button{text-align:left;border-radius:10px}
+.resume{display:none}
+.deployed .resume{display:inline-block}
+@media (max-width:760px){.hero{grid-template-columns:1fr}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<header><div class="wrap">
+  <a class="brand" href="#top">Sajal Goswami</a>
+  <div class="tools">
+    <button id="quickBtn">30-second view</button>
+    <button id="cmdBtn" title="Ctrl or Cmd + K">Menu</button>
+    <button id="themeBtn">Light / dark</button>
+  </div>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="mono">Computer Engineering, PDEU, class of 2027</div>
+      <h1>I build <em>real-time</em> AI systems.</h1>
+      <p>Voice agents and data pipelines, from the first byte to the screen. Looking for software developer roles and software, DevOps or AI internships anywhere in India.</p>
+      <div class="row">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn resume" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="proof">
+    <div><b>GATE 2026</b><span class="mono">Qualified</span></div>
+    <div><b data-lc>200+</b><span class="mono" id="lcNote">DSA problems on LeetCode</span></div>
+    <div><b>8.38</b><span class="mono">B.Tech CGPA out of 10</span></div>
+    <div><b>AWS</b><span class="mono">Cloud Practitioner Essentials</span></div>
+  </div>
+
+  <div class="path">
+    <div class="rail" aria-hidden="true"><i id="signal"></i></div>
+
+    <section id="work">
+      <h2>Projects</h2>
+
+      <article class="case" data-case>
+        <h3>AI VoiceEngine</h3>
+        <p>A voice assistant that listens and replies in English, Hindi and Gujarati, answering from a document you upload. Press a stage to follow the signal.</p>
+        <div class="pipe">
+          <button data-d="The browser sends microphone audio to a Node.js and Express server over a WebSocket.">Mic audio</button><span>→</span>
+          <button data-d="Deepgram transcribes the audio stream in the chosen language.">Deepgram STT</button><span>→</span>
+          <button data-d="Gemini streams its reply, using the uploaded document and the last 20 messages of the conversation.">Gemini</button><span>→</span>
+          <button data-d="Each finished sentence goes to Sarvam AI for speech, without waiting for the whole reply.">Sarvam TTS</button><span>→</span>
+          <button data-d="Audio returns over the same socket. A React dashboard switches language, model and voice.">Reply</button>
+        </div>
+        <div class="detail" aria-live="polite"></div>
+        <div class="problems">
+          <div><h4>Problem: replies felt slow</h4><p>I streamed speech recognition and the model's reply, and spoke it sentence by sentence. A short filler phrase plays while the answer is prepared.</p></div>
+          <div><h4>Problem: made-up answers</h4><p>I gave the model the source document with strict instructions to use it for facts and to say when something is not covered.</p></div>
+        </div>
+        <a href="https://github.com/sajal2372005/AI_VoiceEngine" target="_blank" rel="noopener">View the code</a>
+      </article>
+
+      <article class="case" data-case>
+        <h3>Concall Intelligence Pipeline</h3>
+        <p>Watches NSE and BSE filings for earnings-call transcripts of six companies in five sectors and turns them into structured summaries.</p>
+        <div class="pipe">
+          <button data-d="An async watcher polls both exchanges, retries with backoff and removes duplicates using URL keys and SHA-256 hashes.">NSE / BSE</button><span>→</span>
+          <button data-d="PyMuPDF keeps the reading order, strips repeated headers and footers, and skips scanned or very short files.">PyMuPDF</button><span>→</span>
+          <button data-d="Long transcripts are summarised in chunks and then combined (Map-Reduce). Pydantic validates the JSON.">Gemini</button><span>→</span>
+          <button data-d="FastAPI serves REST and WebSocket endpoints backed by SQLite, with a live dashboard and Docker Compose.">FastAPI</button>
+        </div>
+        <div class="detail" aria-live="polite"></div>
+        <div class="problems">
+          <div><h4>Problem: exchanges blocked my requests</h4><p>Ordinary HTTP requests got 403 errors. I switched to curl_cffi, which mimics a real Chrome browser's network fingerprint, so no full browser was needed.</p></div>
+          <div><h4>Problem: one transcript filed twice</h4><p>Companies file the same PDF on both exchanges. Hashing the file means it is summarised only once.</p></div>
+        </div>
+        <a href="https://github.com/sajal2372005/Concall_Pipeline" target="_blank" rel="noopener">View the code</a>
+      </article>
+
+      <div class="small">
+        <article><h3>Breast cancer classifier</h3><p>A study exercise comparing models with leakage-safe cross-validation and error analysis. Built with AI assistance. Not for medical use.</p><a href="https://github.com/sajal2372005/breast-cancer-classifier" target="_blank" rel="noopener">Code</a></article>
+        <article><h3>E-commerce store</h3><p>Product listings, cart and checkout flow, built while learning the React and Node stack at my internship.</p><div class="row"><a href="https://ecommerce-website-sajal8.vercel.app" target="_blank" rel="noopener">Live site</a><a href="https://github.com/sajal2372005/Ecommerce_Website" target="_blank" rel="noopener">Code</a></div></article>
+        <article><h3>Link-Up</h3><p>A dating app project written in Dart with Flutter.</p><a href="https://github.com/sajal2372005/Link-Up-Dating-App" target="_blank" rel="noopener">Code</a></article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience and education</h2>
+      <div class="time">
+        <article><div class="mono">Jun to Jul 2026</div><div><h3>Software Developer Trainee, Aarya Softex</h3>
+          <ul><li>Built React interfaces and improved UI components on Voxup, the company's core product.</li><li>Contributed to backend features using REST API design.</li><li>Tested releases, and worked in sprints with code reviews.</li></ul></div></article>
+        <article><div class="mono">2024 to 2027</div><div><h3>B.Tech in Computer Engineering</h3><p>Pandit Deendayal Energy University, Gandhinagar. CGPA 8.38.</p></div></article>
+        <article><div class="mono">2021 to 2024</div><div><h3>Diploma in Information Technology</h3><p>ITM (SLS) Baroda University, Vadodara. CGPA 7.88.</p></div></article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl>
+        <dt>AI and data</dt><dd><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Keras</span><span class="chip">Pandas</span><span class="chip">NumPy</span></dd>
+        <dt>Backend</dt><dd><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">FastAPI</span><span class="chip">REST</span><span class="chip">WebSockets</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">Supabase</span><span class="chip">Firebase</span></dd>
+        <dt>Frontend</dt><dd><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Figma</span></dd>
+        <dt>Cloud and DevOps</dt><dd><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">System design (HLD)</span></dd>
+      </dl>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I'm Sajal, a Computer Engineering student at PDEU. I like building software that responds in real time, from voice agents to data pipelines. I care about what happens when things go wrong: blocked requests, slow replies and answers that can't be trusted.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="row"><span class="email" id="mail">sajal2372005@gmail.com</span><button data-copy="sajal2372005@gmail.com">Copy email</button></div>
+      <form id="form">
+        <label class="mono" for="name">Your name</label><input id="name" required>
+        <label class="mono" for="msg">Message</label><textarea id="msg" rows="4" required></textarea>
+        <div class="row"><button class="primary" type="submit">Open in email app</button><span class="mono" id="status" role="status"></span></div>
+      </form>
+      <div class="row" style="margin-top:22px">
+        <a class="btn" href="https://github.com/sajal2372005" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sajal-goswami-119b38255/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://leetcode.com/u/sajal2372005/" target="_blank" rel="noopener">LeetCode</a>
+      </div>
+    </section>
+  </div>
+  <footer class="mono">Sajal Goswami, 2026</footer>
+</main>
+
+<dialog id="quick" aria-label="30-second view">
+  <h3>Sajal Goswami</h3>
+  <p class="mono">Open to software developer roles and software, DevOps or AI internships, anywhere in India</p>
+  <ul>
+    <li>B.Tech Computer Engineering, PDEU, 2027, CGPA 8.38</li>
+    <li>Software Developer Trainee, Aarya Softex (2 months)</li>
+    <li><a href="https://github.com/sajal2372005/AI_VoiceEngine" target="_blank" rel="noopener">AI VoiceEngine</a>: multilingual voice assistant</li>
+    <li><a href="https://github.com/sajal2372005/Concall_Pipeline" target="_blank" rel="noopener">Concall pipeline</a>: filings to AI summaries</li>
+    <li>GATE 2026 qualified, <span data-lc>200+</span> LeetCode problems</li>
+  </ul>
+  <p class="email">sajal2372005@gmail.com</p>
+  <div class="row" style="margin-top:16px"><button data-copy="sajal2372005@gmail.com">Copy email</button><a class="btn resume" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><button data-close>Close</button></div>
+</dialog>
+
+<dialog id="menu" aria-label="Menu">
+  <input id="find" placeholder="Type to search sections" aria-label="Search sections" autocomplete="off">
+  <div id="cmds"></div>
+  <div class="row" style="margin-top:14px"><button data-close>Close</button><span class="mono">Ctrl or Cmd + K</span></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme'); if(t) root.dataset.theme=t}catch(e){}
+$('#themeBtn').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':!matchMedia('(prefers-color-scheme: light)').matches;
+  root.dataset.theme=dark?'light':'dark'; try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+
+$$('[data-case]').forEach(c=>{const b=[...c.querySelectorAll('.pipe button')], out=c.querySelector('.detail');
+  const pick=i=>{b.forEach((x,j)=>x.setAttribute('aria-pressed',i===j)); out.textContent=b[i].dataset.d};
+  b.forEach((x,i)=>x.onclick=()=>pick(i)); pick(0)});
+
+function onScroll(){const p=$('.path').getBoundingClientRect(), mid=innerHeight*.55;
+  const atEnd=scrollY+innerHeight>=root.scrollHeight-4;
+  $('#signal').hidden=mid<=p.top&&!atEnd; $('#signal').style.height=(atEnd?p.height:Math.max(0,Math.min(p.height,mid-p.top)))+'px';
+  $$('section').forEach(s=>s.classList.toggle('on',atEnd||s.getBoundingClientRect().top+66<mid))}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+
+const cv=$('#wave'), cx=cv.getContext('2d'); let energy=0, t=0;
+addEventListener('pointermove',()=>energy=Math.min(1,energy+.05),{passive:true});
+function draw(){const d=devicePixelRatio||1, w=Math.round(cv.clientWidth*d), h=Math.round(cv.clientHeight*d);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  cx.clearRect(0,0,w,h); cx.strokeStyle=getComputedStyle(root).getPropertyValue('--accent').trim(); cx.lineWidth=1.5*d;
+  for(let r=0;r<3;r++){cx.globalAlpha=.8-r*.28; cx.beginPath();
+    for(let x=0;x<=w;x+=3*d){const u=x/w, env=Math.sin(Math.PI*u)**2;
+      const y=h/2+Math.sin(u*(38+r*11)-t*(2+r*.5))*Math.sin(u*9+t+r)*env*h*(.3+energy*.18); x?cx.lineTo(x,y):cx.moveTo(x,y)} cx.stroke()}
+  energy*=.96; t+=.025; if(!still) requestAnimationFrame(draw)}
+draw(); if(still){$('#themeBtn').addEventListener('click',draw); addEventListener('resize',draw)}
+
+$$('[data-copy]').forEach(b=>b.onclick=()=>{const v=b.dataset.copy, done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy email',1600)};
+  const fallback=()=>{getSelection().selectAllChildren(b.closest('dialog,section').querySelector('.email'))};
+  navigator.clipboard?navigator.clipboard.writeText(v).then(done,fallback):fallback()});
+
+$('#form').onsubmit=e=>{e.preventDefault();
+  location.href='mailto:sajal2372005@gmail.com?subject='+encodeURIComponent('Portfolio message from '+$('#name').value)+'&body='+encodeURIComponent($('#msg').value);
+  $('#status').textContent='If nothing opened, copy the address above.'};
+
+const quick=$('#quick'), menu=$('#menu'), find=$('#find');
+const go=id=>()=>{menu.close(); $(id).scrollIntoView()};
+const items=[['Projects',go('#work')],['Experience and education',go('#experience')],['Skills',go('#skills')],['About',go('#about')],['Contact',go('#contact')],
+  ['30-second view',()=>{menu.close();quick.showModal()}],['Switch light or dark',()=>{menu.close();$('#themeBtn').click()}]];
+function list(){const q=find.value.toLowerCase(); $('#cmds').replaceChildren(...items.filter(i=>i[0].toLowerCase().includes(q)).map(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;return b}))}
+function openMenu(){quick.close(); find.value=''; list(); if(!menu.open) menu.showModal(); find.focus()}
+find.oninput=list; find.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); $('#cmds button')?.click()}};
+$('#cmdBtn').onclick=openMenu; $('#quickBtn').onclick=()=>quick.showModal();
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault(); openMenu()}});
+
+if(root.classList.contains('deployed')) fetch('/api/leetcode').then(r=>r.ok?r.json():Promise.reject()).then(s=>{
+  if(!Number.isInteger(s.total)) return;
+  $$('[data-lc]').forEach(e=>e.textContent=s.total);
+  $('#lcNote').textContent=`LeetCode solved: ${s.easy} easy, ${s.medium} medium, ${s.hard} hard`}).catch(()=>{});
+</script>
+</body></html>
