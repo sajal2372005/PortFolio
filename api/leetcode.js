@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
     const n = d => rows.find(x => x.difficulty === d).count;
     const stats = { total: n('All'), easy: n('Easy'), medium: n('Medium'), hard: n('Hard') };
     console.log('LeetCode stats:', stats);
-    res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=43200');
     res.status(200).json(stats);
   } catch (err) {
     console.error(err.message);
